@@ -1,0 +1,193 @@
+﻿@import url('https://fonts.googleapis.com/css?family=Sacramento&display=swap');
+
+body {
+  margin: 0;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 24px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1e3d3;
+  overflow-x: clip;
+}
+
+#card {
+  display: none;
+  width: min(100%, 510px);
+  color: #482831;
+  overflow-wrap: anywhere;
+}
+
+#card.open {
+  display: flex;
+  animation: reveal .65s ease-out;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: scale(.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.side.one { display: none; }
+
+.side.two {
+  flex: 1;
+  min-width: 0;
+  padding: clamp(20px, 6vw, 40px);
+  background: #fffdf9;
+  border-radius: 12px;
+  box-shadow: 0 10px 32px #69352a20;
+}
+
+#card h2 {
+  margin: 0 0 18px;
+  font: 400 clamp(32px, 9vw, 46px)/1.2 'Sacramento', cursive;
+  color: #b43655;
+  text-align: center;
+}
+
+#card p {
+  margin: 0;
+  font: clamp(17px, 4.6vw, 19px)/1.5 Georgia, serif;
+}
+
+#card p + p { margin-top: .7em; }
+
+@media (min-width: 900px) {
+  #card { width: 800px; }
+  .side.one {
+    display: block;
+    width: 36%;
+    background: linear-gradient(90deg, white, #fffdf9 75%, #e6dfda);
+    border-radius: 12px 0 0 12px;
+  }
+  .side.two { border-radius: 0 12px 12px 0; }
+}
+
+.valentines-day {
+  position: relative;
+  cursor: pointer;
+  font: 16px Arial, sans-serif;
+  transition: opacity .4s;
+}
+
+@media (max-width: 405px) {
+  .valentines-day { transform: scale(.78); }
+}
+@media (max-width: 350px), (max-height: 420px) {
+  .valentines-day { transform: scale(.68); }
+}
+ .envelope {
+   position: relative;
+   filter: drop-shadow(0 0 25px rgba(0,0,0,.3));
+ }
+ 
+ .envelope:before {
+   content:"";
+   position: absolute;
+   width:254px;
+   height:254px;
+   background-color: #ff9494;
+   transform: rotate(-45deg);
+   border-radius: 0 15px 0 0;
+   left:-37px;
+   top:-82px;
+ }
+ 
+ .envelope:after {
+   content:"";
+   position: absolute;
+   background-color: #ff9494;
+   width:360px;
+   height:225px;
+   left:-90px;
+   top:45px;
+ }
+ 
+ .heart {
+   position: relative;
+   background-color: #e01911;
+   display: inline-block;
+   height: 180px;
+   top:50px;
+   left:0;
+   transform: rotate(-45deg);
+   width:180px;
+   filter: drop-shadow(0 -10px 25px rgba(0,0,0,.3));
+   transition: .5s;
+ }
+   
+ .heart:before, .heart:after {
+   content:"";
+   background-color: #e01911;
+   border-radius:50%;
+   height: 180px;
+   width: 180px;
+   position: absolute;
+   }
+   
+ .heart:before {
+   top:-100px;
+   left:0;}
+   
+ .heart:after {
+   left:100px;
+   top:0;}
+ 
+ .front {
+   position: absolute;
+   width:0;
+   height:0;
+   border-right: 190px solid #fbd2d2;
+   border-top: 113px solid transparent;
+   border-bottom: 113px solid transparent;
+   top:44px;
+   left:80px;
+   z-index:4;
+ }
+ 
+ .front:before {
+   content:"";
+   position: absolute;
+   width:0;
+   height:0;
+   border-left: 190px solid #fbd2d2;
+   border-top: 113px solid transparent;
+   border-bottom: 113px solid transparent;
+   top:-113px;
+   left:-170px;
+ }
+ 
+ .front:after {
+   width:0;
+   height:0;
+   position: absolute;
+   content:"";
+   border-bottom: 150px solid #fce7e9;
+   border-right:180px solid transparent;
+   border-left: 180px solid transparent;
+   top:-36px;
+   left:-170px;
+ }
+ 
+ .text {
+   position: absolute;
+   font-family: arial;
+   letter-spacing:5px;
+   text-align: center;
+   color: white;
+   z-index:2;
+   top:80px;
+   left:15px;
+   transition: .5s;
+ }
+ 
+ .valentines-day:hover .heart {
+   transform: translateY(-50px) rotate(-45deg);
+ }
+ 
+ .valentines-day:hover .text {
+   transform: translateY(-50px);
+ }
